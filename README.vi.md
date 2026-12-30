@@ -1,10 +1,32 @@
-# HiTechCloud Pay Connect cho axum và actix-web
+<p align="center"><img src="docs/presentation/images/banner-vi.png" alt="HiTechCloud Pay Connect cho Rust web: Extractor webhook HiTechCloud Pay Connect đã kiểm chữ ký cho axum và actix-web"></p>
 
-[English](README.md)
+# HiTechCloud Pay Connect cho Rust web
 
-Gói tích hợp framework web Rust cho [HiTechCloud Pay Connect](https://developers.hitechcloud.vn/sdk): extractor xác minh webhook cho axum 0.8 và actix-web 4, cùng client [SDK HiTechCloud Pay Connect](https://github.com/hitechcloudvn/hitechcloud-payconnect-sdk) dùng chung, xây trên [`hitechcloud-core`](https://github.com/hitechcloudvn/hitechcloud-rust-core).
+[English](README.md) · **Tiếng Việt**
 
-## Cài đặt (trong khi crate chưa lên crates.io)
+Crate Rust nhận webhook từ HiTechCloud Pay Connect. Extractor kiểm chữ ký và đọc sự kiện trước khi handler chạy, nên yêu cầu chưa kiểm không bao giờ trở thành tham số của handler. Crate còn chia sẻ một client SDK. Dành cho dịch vụ dùng axum 0.8 hoặc actix-web 4; chọn framework bằng feature của Cargo.
+
+**Showcase**: [tính năng, luồng xử lý, thành phần](docs/presentation/SHOWCASE.vi.md) · **Bài giới thiệu**: [PowerPoint](docs/presentation/hitechcloud-payconnect-rust-web-vi.pptx), [PDF](docs/presentation/hitechcloud-payconnect-rust-web-vi.pdf)
+
+<p align="center"><img src="docs/presentation/images/features-vi.png" alt="Webhook thanh toán trong Rust: Extractor đã kiểm; Sự kiện có kiểu; axum và actix-web; Client dùng chung; Lỗi dạng JSON; Verifier tự tạo"></p>
+
+## Cách hoạt động
+
+<p align="center"><img src="docs/presentation/images/flow-vi.png" alt="Có sự kiện → Extractor kiểm tra → Handler chạy → Yêu cầu sai bị chặn"></p>
+
+## Các crate
+
+[![CI](https://github.com/hitechcloudvn/hitechcloud-payconnect-rust-web/actions/workflows/ci.yml/badge.svg)](https://github.com/hitechcloudvn/hitechcloud-payconnect-rust-web/actions/workflows/ci.yml)
+[![crates.io](https://img.shields.io/crates/v/hitechcloud-payconnect-web)](https://crates.io/crates/hitechcloud-payconnect-web)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
+| Crate | Vai trò |
+| --- | --- |
+| [`hitechcloud-payconnect-web`](https://crates.io/crates/hitechcloud-payconnect-web) | Crate này: extractor cho axum 0.8 (feature `axum`) và actix-web 4 (feature `actix`) |
+| [`hitechcloud-payconnect`](https://crates.io/crates/hitechcloud-payconnect) | Client API và `verify_webhook`, lấy từ [SDK HiTechCloud Pay Connect](https://github.com/hitechcloudvn/hitechcloud-payconnect-sdk) |
+| [`hitechcloud-core`](https://crates.io/crates/hitechcloud-core) | Cấu hình chung, trait verifier và phản hồi lỗi ([kho mã](https://github.com/hitechcloudvn/hitechcloud-rust-core)) |
+
+## Cài đặt
 
 ```toml
 [dependencies]
@@ -94,3 +116,7 @@ Sinh tự động bởi hitechcloud-sdk-generator từ manifest HiTechCloud Pay 
 ## Giấy phép
 
 MIT, xem [LICENSE](LICENSE).
+
+## Tài liệu dự án
+
+[Giấy phép](LICENSE) · [Chính sách bảo mật](SECURITY.md) · [Đóng góp](CONTRIBUTING.md) · [Quy tắc ứng xử](CODE_OF_CONDUCT.md) · [Hỗ trợ](SUPPORT.md) · [Nhật ký thay đổi](CHANGELOG.md)
